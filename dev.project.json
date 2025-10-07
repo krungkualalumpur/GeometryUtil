@@ -1,0 +1,17 @@
+{
+    "name": "GeometryUtil",
+    "tree": {
+    "$className": "DataModel",
+
+    "ReplicatedStorage": {
+        "$className": "ReplicatedStorage",
+        "Packages": {
+            "$className": "Folder",
+            "$path": "Packages",
+            "GeometryUtil": {
+                "$path": "src"
+            }
+        }
+    }
+    }
+}
