@@ -1,2 +1,2 @@
 # GeometryUtil
-A luau language repository for handling geometries on Roblox Studio Engine.
+A luau language repository for handling geometry on Roblox Studio Engine.
