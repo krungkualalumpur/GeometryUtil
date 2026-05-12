@@ -358,26 +358,25 @@ function util.fillPolygon(endPoints: { [number]: Vector3 })
 
 	local function isEar(ptIndex: number)
 		local prevPoint, currentPoint, nextPoint = getPrevPoint(ptIndex), queue[ptIndex], getNextPoint(ptIndex)
-		--print(ptIndex, queue)
+
 		local isConvex = if (prevPoint - currentPoint).Unit:Cross((nextPoint - currentPoint).Unit).Y > 0
 			then true
-			else false --temporary, use cframe later
+			else false
 
 		local hasPointInside = false
 
-		local theta = math.deg(math.acos((prevPoint - currentPoint).Unit:Dot((nextPoint - currentPoint).Unit)))
-
 		for _, v3 in pairs(queue) do
 			if v3 ~= prevPoint and v3 ~= currentPoint and v3 ~= nextPoint then
-				local beta = math.deg(math.acos((prevPoint - currentPoint).Unit:Dot((v3 - currentPoint).Unit)))
-				if beta > theta then
-					hasPointInside = false
-					break
-				else
+				local beta0 = (prevPoint - nextPoint):Cross((v3 - nextPoint)).Y
+				local beta1 = (currentPoint - prevPoint):Cross((v3 - prevPoint)).Y
+				local beta2 = (nextPoint - currentPoint):Cross((v3 - currentPoint)).Y
+
+				if beta0 < 0 and beta1 < 0 and beta2 < 0 then
 					hasPointInside = true
+					break
 				end
 			end
-			if not hasPointInside then
+			if hasPointInside then
 				break
 			end
 		end
