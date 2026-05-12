@@ -371,7 +371,7 @@ function util.fillPolygon(endPoints: { [number]: Vector3 })
 				local beta1 = (currentPoint - prevPoint):Cross((v3 - prevPoint)).Y
 				local beta2 = (nextPoint - currentPoint):Cross((v3 - currentPoint)).Y
 
-				if beta0 < 0 and beta1 < 0 and beta2 < 0 then
+				if beta0 <= 0 and beta1 <= 0 and beta2 <= 0 then
 					hasPointInside = true
 					break
 				end
